@@ -37,97 +37,58 @@
             <ul class="nav-list">
                 <li class="nav-item"><a href="index.html">Home</a></li>
                 <li class="nav-item"><a href="#">Über Mich</a></li>
-                <!DOCTYPE html>
-                <html lang="en">
+                <li class="nav-item"><a href="#">Rezepte</a></li>
+                <li class="nav-item"><a href="#">Bücher</a></li>
+                <li class="nav-item"><a href="#">Shop</a></li>
+            </ul>
+    </nav>
 
-                <head>
-                    <meta charset="UTF-8">
-                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                    <title>Recipe Details</title>
-                    <link rel="stylesheet" href="styles.css">
-                    <link
-                        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
-                        rel="stylesheet">
-                </head>
+    <!-- Recipe Content -->
+    <main class="recipe-container">
+        <div id="recipe-content">
+            <!-- Content injected by JS -->
+            <p>Rezept wird geladen...</p>
+        </div>
+        <a href="index.html" class="back-link">← Zurück zur Startseite</a>
+    </main>
 
-                <body>
+    <script src="recipes.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const recipeId = parseInt(params.get('id'));
+            const container = document.getElementById('recipe-content');
 
-                    <!-- Top Header (Same as index) -->
-                    <header class="site-header">
-                        <div class="header-container">
-                            <div class="logo-area">
-                                <div class="logo">Andreas</div>
-                                <div class="tagline">Kocht Einfach</div>
-                            </div>
-                            <div class="header-center">
-                                Der Foodblog für einfache Rezepte, die gelingen
-                            </div>
-                            <div class="header-right">
-                                <span class="social-icon">📷</span>
-                                <span class="social-icon">📌</span>
-                                <button class="newsletter-btn">Zum Newsletter</button>
-                            </div>
-                        </div>
-                    </header>
+            const recipe = recipes.find(r => r.id === recipeId);
 
-                    <!-- Navigation -->
-                    <nav class="main-nav">
-                        <div class="nav-container">
-                            <ul class="nav-list">
-                                <li class="nav-item"><a href="index.html">Home</a></li>
-                                <li class="nav-item"><a href="#">Über Mich</a></li>
-                                <li class="nav-item"><a href="#">Rezepte</a></li>
-                                <li class="nav-item"><a href="#">Bücher</a></li>
-                                <li class="nav-item"><a href="#">Shop</a></li>
-                            </ul>
-                    </nav>
+            if (recipe) {
+                document.title = recipe.title + " - Andreas' Küche";
+                container.innerHTML = `
+    <header class="recipe-header">
+        <h1 class="recipe-title">${recipe.title}</h1>
+        <div class="recipe-meta">Von Andreas • Einfach • 30 Min</div>
+    </header>
+    <img src="${recipe.image}" alt="${recipe.title}" class="recipe-hero-image">
+    
+    <div class="recipe-content">
+        <p>${recipe.description}</p>
+        
+        <h3>Zutaten</h3>
+        <ul class="ingredients-list">
+            ${recipe.ingredients.map(ing => `<li>${ing}</li>`).join('')}
+        </ul>
 
-                    <!-- Recipe Content -->
-                    <main class="recipe-container">
-                        <div id="recipe-content">
-                            <!-- Content injected by JS -->
-                            <p>Rezept wird geladen...</p>
-                        </div>
-                        <a href="index.html" class="back-link">← Zurück zur Startseite</a>
-                    </main>
+        <h3>Zubereitung</h3>
+        <div class="instructions-text">
+            ${recipe.instructions}
+        </div>
+    </div>
+`;
+            } else {
+                container.innerHTML = "<p>Rezept nicht gefunden.</p>";
+            }
+        });
+    </script>
+</body>
 
-                    <script src="recipes.js"></script>
-                    <script>
-                        document.addEventListener('DOMContentLoaded', () => {
-                            const params = new URLSearchParams(window.location.search);
-                            const recipeId = parseInt(params.get('id'));
-                            const container = document.getElementById('recipe-content');
-
-                            const recipe = recipes.find(r => r.id === recipeId);
-
-                            if (recipe) {
-                                document.title = recipe.title + " - Andreas' Küche";
-                                container.innerHTML = `
-                    <header class="recipe-header">
-                        <h1 class="recipe-title">${recipe.title}</h1>
-                        <div class="recipe-meta">Von Andreas • Einfach • 30 Min</div>
-                    </header>
-                    <img src="${recipe.image}" alt="${recipe.title}" class="recipe-hero-image">
-                    
-                    <div class="recipe-content">
-                        <p>${recipe.description}</p>
-                        
-                        <h3>Zutaten</h3>
-                        <ul class="ingredients-list">
-                            ${recipe.ingredients.map(ing => `<li>${ing}</li>`).join('')}
-                        </ul>
-
-                        <h3>Zubereitung</h3>
-                        <div class="instructions-text">
-                            ${recipe.instructions}
-                        </div>
-                    </div>
-                `;
-                            } else {
-                                container.innerHTML = "<p>Rezept nicht gefunden.</p>";
-                            }
-                        });
-                    </script>
-                </body>
-
-                </html>
+</html>
