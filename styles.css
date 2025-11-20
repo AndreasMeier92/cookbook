@@ -1,0 +1,109 @@
+:root {
+    --primary-color: #b2d8d8;
+    /* Mint Green */
+    --secondary-color: #5d3a5d;
+    /* Dark Purple */
+    --text-color: #333333;
+    --bg-color: #ffffff;
+    --font-family: 'Inter', sans-serif;
+    --header-font: 'Playfair Display', serif;
+    /* Updated to Playfair for all headings */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.logo {
+    font-size: 42px;
+}
+
+.photo-grid {
+    grid-template-columns: 1fr;
+}
+
+.grid-item img {
+    height: 300px;
+}
+
+.recipe-content {
+    width: 100%;
+    text-align: left;
+    /* Left-align text for readability */
+    max-width: 700px;
+    /* Optimal reading width */
+    margin: 0 auto;
+    /* Center the content block */
+}
+
+.recipe-content p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.recipe-content h3 {
+    font-family: var(--header-font);
+    color: var(--secondary-color);
+    font-size: 28px;
+    margin: 40px 0 20px;
+    text-align: center;
+    /* Headings can remain centered or left, center looks good with dividers */
+    display: block;
+    /* Block to take full width */
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+.ingredients-list {
+    list-style: none;
+    background: #fafafa;
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.ingredients-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 16px;
+    color: #444;
+    display: flex;
+    align-items: center;
+}
+
+.ingredients-list li::before {
+    content: '•';
+    color: var(--primary-color);
+    font-size: 24px;
+    margin-right: 15px;
+    line-height: 1;
+}
+
+.instructions-text {
+    white-space: pre-line;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #444;
+    text-align: left;
+}
