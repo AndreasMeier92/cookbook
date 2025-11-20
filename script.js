@@ -1,22 +1,19 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const gridContainer = document.getElementById('photo-grid');
+    const recipeGrid = document.getElementById('recipe-grid');
 
-    // Render Grid
     recipes.forEach(recipe => {
-        const gridItem = document.createElement('div');
-        gridItem.classList.add('grid-item');
+        const card = document.createElement('article');
+        card.classList.add('recipe-card');
 
-        // Link to recipe.html with ID
-        gridItem.innerHTML = `
-            <a href="recipe.html?id=${recipe.id}">
-                <img src="${recipe.image}" alt="${recipe.title}">
-                <div class="grid-item-details">
-                    <div class="grid-item-title">${recipe.title}</div>
-                </div>
-            </a>
+        card.innerHTML = `
+            <img src="${recipe.image}" alt="${recipe.title}" class="recipe-image">
+            <div class="recipe-content">
+                <h3 class="recipe-title">${recipe.title}</h3>
+                <p class="recipe-description">${recipe.description}</p>
+                <a href="${recipe.link}" class="recipe-link">Zum Rezept</a>
+            </div>
         `;
 
-        gridContainer.appendChild(gridItem);
+        recipeGrid.appendChild(card);
     });
 });
-

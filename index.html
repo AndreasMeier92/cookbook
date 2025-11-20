@@ -1,55 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Andreas' Kitchen</title>
+    <title>Meine Kochwelt - Einfache Rezepte</title>
     <link rel="stylesheet" href="styles.css">
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap"
         rel="stylesheet">
 </head>
 
 <body>
 
-    <!-- Top Header -->
-    <header class="site-header">
-        <div class="header-container">
-            <div class="logo-area">
-                <div class="logo">Andreas</div>
-                <div class="tagline">Kocht Einfach</div>
-            </div>
-            <div class="header-center">
-                Der Foodblog für einfache Rezepte, die gelingen
-            </div>
-            <div class="header-right">
-                <span class="social-icon">📷</span>
-                <span class="social-icon">📌</span>
-                <button class="newsletter-btn">Zum Newsletter</button>
-            </div>
+    <header>
+        <div class="logo-container">
+            <h1 class="logo">Meine Kochwelt</h1>
+            <p class="slogan">Der Foodblog für einfache Rezepte, die gelingen</p>
+        </div>
+        <div class="header-decoration">
+            <span class="decoration-line"></span>
+            <span class="decoration-icon">🌿</span>
+            <span class="decoration-line"></span>
         </div>
     </header>
 
-    <!-- Navigation -->
-    <nav class="main-nav">
-        <div class="nav-container">
-            <ul class="nav-list">
-                <li class="nav-item"><a href="index.html" class="active">Home</a></li>
-                <li class="nav-item"><a href="#">Über Mich</a></li>
-                <li class="nav-item"><a href="#">Rezepte</a></li>
-                <li class="nav-item"><a href="#">Bücher</a></li>
-                <li class="nav-item"><a href="#">Shop</a></li>
-            </ul>
-        </div>
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#">Über Mich</a></li>
+            <li><a href="#">Rezepte</a></li>
+            <li><a href="#">Lieblingsgerichte</a></li>
+            <li><a href="#">Kontakt</a></li>
+        </ul>
     </nav>
 
-    <!-- Main Content -->
     <main>
-        <div id="photo-grid" class="grid-container">
-            <!-- Content injected by script.js -->
-        </div>
+        <section class="hero">
+            <h2>Willkommen in meiner Küche!</h2>
+            <p>Hier findest du leckere und einfache Rezepte für jeden Tag.</p>
+        </section>
+
+        <section id="recipe-grid" class="recipe-grid">
+            <!-- Recipes will be loaded here by JS -->
+        </section>
     </main>
+
+    <footer>
+        <div class="footer-decoration">
+            <span class="decoration-line"></span>
+            <span class="decoration-icon">✉️</span>
+            <span class="decoration-line"></span>
+        </div>
+        <p>&copy; 2023 Meine Kochwelt. Alle Rechte vorbehalten.</p>
+    </footer>
 
     <script src="recipes.js"></script>
     <script src="script.js"></script>
